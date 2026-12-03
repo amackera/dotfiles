@@ -9,7 +9,7 @@ Files mirror their location under `$HOME`.
 | `.config/ghostty/` | Ghostty |
 | `.zshrc`, `.zprofile` | zsh |
 | `.gitconfig`, `.config/git/ignore` | git identity and global ignore |
-| `.tool-versions` | asdf global versions |
+| `.config/mise/config.toml` | mise global versions |
 | `Brewfile` | Homebrew packages the configs depend on |
 | `install.sh` | Sets up a Mac from this repo |
 
@@ -30,7 +30,7 @@ The first `git` on a fresh Mac prompts to install the Xcode Command Line Tools; 
 | --- | --- |
 | `brew` | Installs Homebrew if missing, trusts the emacs-plus tap, and installs everything in the `Brewfile`. |
 | `dotfiles` | Copies the config files into `$HOME`. An existing file that differs is kept as `<name>.pre-dotfiles`. |
-| `runtimes` | Adds the asdf plugins for `.tool-versions`, installs those versions, and installs Hex and rebar. Erlang and Python compile from source, so this takes a while. |
+| `runtimes` | Installs the mise global versions, then Hex and rebar. Erlang compiles from source, so this takes a while. |
 | `emacs` | Clones [amackera/emacs.d](https://github.com/amackera/emacs.d) to `~/.emacs.d` if it isn't there. |
 
 Afterwards:
@@ -41,7 +41,7 @@ Afterwards:
 
 ### Python
 
-asdf provides the default `python3` for the shell. Python projects use [uv](https://docs.astral.sh/uv/), which downloads whatever version each project pins in `.python-version`, so nothing else needs installing up front. Tools installed with `uv tool install` land in `~/.local/bin`, which `.zshrc` puts on `PATH`.
+mise provides the default `python3` for the shell. Python projects use [uv](https://docs.astral.sh/uv/), which downloads whatever version each project pins in `.python-version`, so nothing else needs installing up front. Tools installed with `uv tool install` land in `~/.local/bin`, which `.zshrc` puts on `PATH`.
 
 ### Caveats
 

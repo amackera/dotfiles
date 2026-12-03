@@ -39,14 +39,10 @@ step_dotfiles() {
 }
 
 step_runtimes() {
-  export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
-  cut -d' ' -f1 "$HOME/.tool-versions" |
-    while IFS= read -r plugin; do
-      asdf plugin list 2>/dev/null | grep -qx "$plugin" || asdf plugin add "$plugin"
-    done
-  # Erlang and Python compile from source, so this takes a while.
-  (cd "$HOME" && asdf install)
-  (cd "$HOME" && mix local.hex --force && mix local.rebar --force)
+  # Installs the global versions in ~/.config/mise/config.toml. Erlang
+  # compiles from source, so this takes a while.
+  (cd "$HOME" && mise install)
+  (cd "$HOME" && mise exec -- mix local.hex --force && mise exec -- mix local.rebar --force)
 }
 
 step_emacs() {

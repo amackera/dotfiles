@@ -6,11 +6,11 @@ brew "tmux"
 brew "tree"
 brew "herdr"
 
-# Language runtimes: asdf for Elixir/Erlang/Node/Python, uv for Python projects
-brew "asdf"
+# Language runtimes: mise for Elixir/Erlang/Node/Python, uv for Python projects
+brew "mise"
 brew "uv"
 
-# Build dependencies for asdf-managed Erlang and Python
+# Build dependencies for compiling Erlang and Python
 brew "autoconf"
 brew "openssl@3"
 brew "readline"
