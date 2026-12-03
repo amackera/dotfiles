@@ -19,8 +19,8 @@ export PATH="$PATH:$HOME/go/bin"
 # uv, uv tools, and other user-local binaries
 export PATH="$HOME/.local/bin:$PATH"
 
-# asdf version manager
-export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+# mise version manager
+eval "$(mise activate zsh)"
 
 alias vim="nvim"
 

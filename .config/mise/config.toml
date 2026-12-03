@@ -1,0 +1,5 @@
+[tools]
+elixir = "1.18.4-otp-28"
+erlang = "28.0.2"
+node = "24.7.0"
+python = "3.13.9"
